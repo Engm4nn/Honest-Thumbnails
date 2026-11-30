@@ -63,6 +63,8 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first; it is short.
 
 ## Ideas that would be welcome
 
+- An answer to one of the three [open problems](README.md#open-problems-help-wanted): OpenAI's
+  small rate limit, a free "Likely AI" score, and a legitimate way to use Google's detector.
 - A shared result service, so each video is checked once for everyone and users need no key
   (see decision 3 in [docs/DECISIONS.md](docs/DECISIONS.md)).
 - Support for another provider's watermark check, if one becomes publicly available.

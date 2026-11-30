@@ -154,6 +154,18 @@ use can apply for a higher limit at
 [synthid.com](https://synthid.com) is a web page for people; its terms forbid automating it, and
 this project does not.
 
+## Open problems: help wanted
+
+Three things would make this extension much better, and none has an obvious answer. Ideas,
+pointers and corrections are welcome in the issues:
+
+- **[OpenAI allows very few watermark checks.](https://github.com/Engm4nn/Honest-Thumbnails/issues/1)**
+  How can each one count for more, without getting around the limit?
+- **["Likely AI" costs a little money and needs a second key.](https://github.com/Engm4nn/Honest-Thumbnails/issues/2)**
+  Can a score be produced for free, ideally inside the browser?
+- **[Google's watermark detector is closed to programs.](https://github.com/Engm4nn/Honest-Thumbnails/issues/3)**
+  Is there a way to use it that Google allows?
+
 ## Development
 
 ```bash
