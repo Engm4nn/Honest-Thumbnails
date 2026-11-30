@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- The picture at the top of the README. Drawn thumbnails, not real videos: the badges are the
+     extension's own (styled by extension/content.css), everything else is made up.
+     Rendered to docs/images/badges.png by scripts/render-illustration.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../extension/content.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 28px;
+        width: 1064px;
+        background: #0f0f0f;
+        font-family: Roboto, Arial, sans-serif;
+        color: #f1f1f1;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .thumb {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .a {
+        background:
+          radial-gradient(circle at 28% 62%, #ffd7a8 0 11%, transparent 12%),
+          radial-gradient(circle at 70% 58%, #f2c79a 0 13%, transparent 14%),
+          linear-gradient(160deg, #40286b, #c2456b 60%, #f19a4b);
+      }
+      .b {
+        background:
+          radial-gradient(ellipse at 50% 120%, #1c3b2a 0 45%, transparent 46%),
+          radial-gradient(circle at 76% 28%, #fff6c9 0 7%, transparent 8%),
+          linear-gradient(180deg, #17365c, #4f87a8 70%, #9cc3b0);
+      }
+      .c {
+        background:
+          linear-gradient(90deg, transparent 0 46%, #e9e3d6 46% 54%, transparent 54%),
+          linear-gradient(135deg, #5a5148, #2b2723);
+      }
+      .time {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        background: rgba(0, 0, 0, 0.7);
+      }
+      h3 {
+        margin: 12px 0 4px;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      p {
+        margin: 0;
+        font-size: 13px;
+        color: #aaa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <div>
+        <div class="thumb a">
+          <span class="ht-badge ht-badge--verified"><span class="ht-badge__full">✓ Verified AI</span></span>
+          <span class="time">12:04</span>
+        </div>
+        <h3>OpenAI’s watermark was found</h3>
+        <p>A finding, from OpenAI’s own check</p>
+      </div>
+      <div>
+        <div class="thumb b">
+          <span class="ht-badge ht-badge--likely"><span class="ht-badge__full">Likely AI</span></span>
+          <span class="time">8:31</span>
+        </div>
+        <h3>Looks AI-made to Gemini</h3>
+        <p>A judgement, and it can be wrong</p>
+      </div>
+      <div>
+        <div class="thumb c">
+          <span class="time">21:47</span>
+        </div>
+        <h3>Nothing found</h3>
+        <p>Which does not mean it is not AI</p>
+      </div>
+    </div>
+  </body>
+</html>

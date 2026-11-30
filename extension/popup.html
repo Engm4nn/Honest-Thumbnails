@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Honest Thumbnails</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" width="24" height="24" alt="" />
+      <h1>Honest Thumbnails</h1>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span class="switch__track" aria-hidden="true"></span>
+        <span class="visually-hidden">Scan thumbnails on YouTube</span>
+      </label>
+    </header>
+
+    <p class="status" id="status" data-tone="idle" role="status">
+      <span class="status__dot" aria-hidden="true"></span>
+      <span id="status-text"></span>
+    </p>
+    <p class="hint" id="pace" hidden></p>
+
+    <dl class="stats">
+      <div>
+        <dt>Checked today</dt>
+        <dd><span id="checked">0</span> <small id="cap-label"></small></dd>
+      </div>
+      <div>
+        <dt>Verified today</dt>
+        <dd id="verified">0</dd>
+      </div>
+    </dl>
+
+    <form class="field" id="key-form" autocomplete="off">
+      <label for="key">OpenAI API key</label>
+      <div class="row">
+        <input id="key" type="password" spellcheck="false" autocomplete="off" placeholder="sk-…" />
+        <button type="submit">Save</button>
+      </div>
+      <p class="hint" id="key-hint">Stored only in this browser. Sent only to api.openai.com.</p>
+    </form>
+
+    <div class="field" id="key-saved" hidden>
+      <span class="label">OpenAI API key</span>
+      <div class="row">
+        <code id="key-mask"></code>
+        <button type="button" id="remove-key" class="quiet">Remove</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="cap">Daily limit</label>
+      <div class="row">
+        <input id="cap" type="number" min="1" max="100000" step="1" inputmode="numeric" />
+        <span class="unit">checks per day</span>
+      </div>
+      <p class="hint">OpenAI publishes no price per check. Keep this low until you have seen a bill.</p>
+    </div>
+
+    <form class="field" id="gkey-form" autocomplete="off">
+      <label for="gkey">Gemini API key <span class="tag">optional</span></label>
+      <div class="row">
+        <input id="gkey" type="password" spellcheck="false" autocomplete="off" placeholder="From Google AI Studio" />
+        <button type="submit">Save</button>
+      </div>
+      <p class="hint" id="gkey-hint">
+        Adds a “Likely AI” badge where Gemini judges a thumbnail to look AI-made, and has those checked
+        first. Gemini can be wrong. Every thumbnail you look at is sent to Google.
+      </p>
+    </form>
+
+    <div class="field" id="gkey-saved" hidden>
+      <span class="label">Gemini API key <span class="tag">Likely AI</span></span>
+      <div class="row">
+        <code id="gkey-mask"></code>
+        <button type="button" id="remove-gkey" class="quiet">Remove</button>
+      </div>
+      <p class="hint" id="scoring-text"></p>
+      <div class="row row--spaced">
+        <label for="likely-at" class="inline">Show “Likely AI” from score</label>
+        <input id="likely-at" type="number" min="50" max="100" step="1" inputmode="numeric" />
+      </div>
+      <p class="hint">Gemini scores each thumbnail 0–100. Raise this if real photos get the badge.</p>
+    </div>
+
+    <footer>
+      <p>
+        <strong>Verified AI</strong> means OpenAI’s watermark was found in the image.
+        <strong>Likely AI</strong> is only Gemini’s judgement of how it looks. No badge does not mean a
+        thumbnail is not AI.
+      </p>
+      <p>How many checks you get is set by OpenAI. Shorts are skipped.</p>
+      <button type="button" id="clear" class="link">Clear saved results</button>
+    </footer>
+
+    <script src="lib.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

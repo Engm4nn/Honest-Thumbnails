@@ -1,0 +1,51 @@
+/* Only added when no positioned ancestor already frames the thumbnail. */
+.ht-host {
+  position: relative !important;
+}
+
+/* Bottom left is the one corner YouTube leaves empty: "New" sits top left, the hover buttons
+   top right, the duration bottom right. */
+.ht-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font: 600 11px/20px 'YouTube Sans', Roboto, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  /* The thumbnail underneath stays fully clickable. */
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The two badges must never be mistaken for each other, in colour or without it:
+   "Verified AI" is a filled, bold, bright block; "Likely AI" is a dark outline in regular weight. */
+.ht-badge--verified {
+  font-weight: 800;
+  color: #111;
+  background: #ffd400;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.ht-badge--likely {
+  font-weight: 500;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.ht-badge__short,
+.ht-badge--compact .ht-badge__full {
+  display: none;
+}
+
+.ht-badge--compact .ht-badge__short {
+  display: inline;
+}

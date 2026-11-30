@@ -1,0 +1,14 @@
+name: An idea
+description: Something the extension could do, or do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and why?
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Two things this project will not do, to save you the writing: automate a website whose terms forbid it, and show "Verified AI" from anything other than a provider's own watermark check.

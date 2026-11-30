@@ -1,0 +1,25 @@
+{
+  "name": "honest-thumbnails",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that badges AI-made YouTube thumbnails: \"Verified AI\" from OpenAI's watermark, \"Likely AI\" from Gemini.",
+  "scripts": {
+    "test": "node --test test/",
+    "check": "node scripts/check.mjs",
+    "e2e": "node test/e2e.mjs",
+    "e2e:scoring": "node test/e2e-scoring.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Engm4nn/Honest-Thumbnails.git"
+  },
+  "homepage": "https://github.com/Engm4nn/Honest-Thumbnails#readme",
+  "bugs": {
+    "url": "https://github.com/Engm4nn/Honest-Thumbnails/issues"
+  }
+}

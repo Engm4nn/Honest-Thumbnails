@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The extension itself has no dependencies; these checks need none either.
+      - name: Scripts parse and the manifest is consistent
+        run: npm run check
+      - name: Unit tests
+        run: npm test
+      # The browser tests (npm run e2e, npm run e2e:scoring) open the live YouTube site and are
+      # run by hand before a release; they are not reliable enough for every push.

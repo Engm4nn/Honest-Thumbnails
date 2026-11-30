@@ -1,0 +1,36 @@
+name: Something is wrong
+description: A badge in the wrong place, a missing badge, an error in the popup, anything that misbehaves.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste API keys. If this is a security problem, use **Security → Report a vulnerability** instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on YouTube?
+      description: For example the home page, search results, a channel's Videos tab, the sidebar next to a video.
+  - type: textarea
+    id: popup
+    attributes:
+      label: What does the popup say?
+      description: The status line and any message quoted from OpenAI or Google.
+  - type: input
+    id: version
+    attributes:
+      label: Extension and Chrome version
+      description: Both are shown on chrome://extensions and chrome://version.
+  - type: checkboxes
+    id: keys
+    attributes:
+      label: Which keys are saved?
+      options:
+        - label: OpenAI
+        - label: Gemini
