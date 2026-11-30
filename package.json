@@ -4,7 +4,7 @@
   "private": true,
   "description": "Chrome extension that badges AI-made YouTube thumbnails: \"Verified AI\" from OpenAI's watermark, \"Likely AI\" from Gemini.",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/lib.test.js",
     "check": "node scripts/check.mjs",
     "e2e": "node test/e2e.mjs",
     "e2e:scoring": "node test/e2e-scoring.mjs",
